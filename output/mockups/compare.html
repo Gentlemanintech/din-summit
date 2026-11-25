@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DIN — current vs redesign</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: Inter, system-ui, sans-serif; background: #e9e6dd; color: #13221d; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 18px; background: #062f26; color: #fff; font-size: 14px; }
+  .bar b { font-weight: 600; letter-spacing: .02em; }
+  .seg { display: inline-flex; background: rgba(255,255,255,.1); border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; color: #fff; padding: 7px 16px; border-radius: 999px; font: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #a7802c; }
+  label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: calc(100% - 56px); padding: 14px; }
+  .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .pane h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .pane h2 a { color: #064c3f; letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .frame { position: relative; flex: 1; overflow: hidden; background: #fff; border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08); }
+  .frame iframe { position: absolute; top: 0; left: 50%; border: 0; transform-origin: top center; background: #fff; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>DIN homepage: current vs redesign</b>
+    <div class="seg" role="group" aria-label="Device width">
+      <button data-w="1440" aria-pressed="true">Desktop</button>
+      <button data-w="390" aria-pressed="false">Phone</button>
+    </div>
+    <span style="opacity:.7">Scroll each side independently</span>
+  </div>
+  <div class="panes">
+    <section class="pane">
+      <h2>Current design <a href="http://127.0.0.1:3000/" target="_blank">Open ↗</a></h2>
+      <div class="frame"><iframe id="left" src="http://127.0.0.1:3000/" title="Current design"></iframe></div>
+    </section>
+    <section class="pane">
+      <h2>Redesign (Direction A) <a href="direction-a/index.html" target="_blank">Open ↗</a></h2>
+      <div class="frame"><iframe id="right" src="direction-a/index.html" title="Redesign"></iframe></div>
+    </section>
+  </div>
+<script>
+  const frames = [...document.querySelectorAll('.frame')];
+  let device = 1440;
+  function fit() {
+    frames.forEach(f => {
+      const ifr = f.querySelector('iframe');
+      const scale = Math.min(1, f.clientWidth / device);
+      ifr.style.width = device + 'px';
+      ifr.style.height = (f.clientHeight / scale) + 'px';
+      ifr.style.transform = `translateX(-50%) scale(${scale})`;
+    });
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    device = +b.dataset.w;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    fit();
+  }));
+  addEventListener('resize', fit); fit();
+
+</script>
+</body>
+</html>

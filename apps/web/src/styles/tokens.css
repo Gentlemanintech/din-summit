@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+  --color-green: #175344;
+  --color-green-hover: #103e32;
+  --color-ink: #14231e;
+  --color-muted: #52675e;
+  --color-white: #fff;
+  --color-surface: #eef1ef;
+  --color-border: #dee5e1;
+  --font-sans: "Inter Variable", Inter, Arial, Helvetica, sans-serif;
+  --page-width: 1536px;
+  --page-gutter: clamp(24px, 2.5vw, 40px);
+  --radius-card: 8px;
+  --transition-card: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}

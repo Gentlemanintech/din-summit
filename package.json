@@ -1,0 +1,30 @@
+{
+  "name": "din-summit-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "studio"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@din/web",
+    "build": "npm run build --workspace=@din/web",
+    "start": "npm run start --workspace=@din/web",
+    "lint": "npm run lint --workspace=@din/web",
+    "typecheck": "npm run typecheck --workspace=@din/web",
+    "test": "npm run test --workspace=@din/web",
+    "format": "prettier --write apps/web/src apps/web/*.json apps/web/*.ts apps/web/*.mjs apps/admin/src apps/admin/*.json apps/admin/*.ts apps/admin/*.mjs studio/*.ts studio/*.json studio/schema-types studio/scripts docs README.md package.json .github/workflows/ci.yml",
+    "format:check": "prettier --check apps/web/src apps/web/*.json apps/web/*.ts apps/web/*.mjs apps/admin/src apps/admin/*.json apps/admin/*.ts apps/admin/*.mjs studio/*.ts studio/*.json studio/schema-types studio/scripts docs README.md package.json .github/workflows/ci.yml",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run typecheck --workspace=@din/studio && npm run lint --workspace=@din/admin && npm run typecheck --workspace=@din/admin && npm run test --workspace=@din/admin",
+    "dev:studio": "npm run dev --workspace=@din/studio",
+    "dev:admin": "npm run dev --workspace=@din/admin",
+    "build:studio": "npm run build --workspace=@din/studio",
+    "build:admin": "npm run build --workspace=@din/admin",
+    "typegen": "npm run typegen --workspace=@din/studio"
+  }
+}
