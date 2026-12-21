@@ -1,0 +1,1 @@
+ALTER TABLE "participant_request" ADD COLUMN "link_nonce" text;

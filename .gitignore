@@ -14,3 +14,9 @@ test-results/
 
 .sanity/
 .gstack/
+
+# Local uploads and test files
+.data/
+
+# Local screenshots and check output
+output/

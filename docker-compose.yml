@@ -1,0 +1,20 @@
+# Local development database for the DIN Console and public forms.
+# Start: docker compose up -d db   ·   Connection: see .env.example (DATABASE_URL)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: din-postgres
+    environment:
+      POSTGRES_USER: din
+      POSTGRES_PASSWORD: din-local-only
+      POSTGRES_DB: din
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - din-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U din"]
+      interval: 3s
+      retries: 20
+volumes:
+  din-pgdata:

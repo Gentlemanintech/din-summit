@@ -1,14 +1,13 @@
-import Link from "next/link";
+import { summitCycle } from "@din/content";
+import { getContent } from "@/lib/content";
+import { Chrome } from "@/components/chrome";
+import NotFoundView from "./not-found-view";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { c, today } = await getContent();
   return (
-    <main className="section-shell standalone-message">
-      <p className="eyebrow">404</p>
-      <h1>This page isn’t here.</h1>
-      <p>Return to the DIN platform to find your next step.</p>
-      <Link href="/" className="button">
-        Back to DIN
-      </Link>
-    </main>
+    <Chrome c={c} cycle={summitCycle(c.summits, today)}>
+      <NotFoundView />
+    </Chrome>
   );
 }
