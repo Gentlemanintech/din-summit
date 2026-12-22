@@ -1,10 +1,10 @@
 # Netlify settings for the public DIN Summit website (apps/web).
-# In Netlify, set "Package directory" to apps/web; the base directory stays the repo root.
+# Leave "Base directory" and "Package directory" empty in Netlify; this file does the rest.
 # Without DATABASE_URL the site runs as a preview: approved built-in copy, forms switched off.
 [build]
-  command = "npm run build"
-  publish = ".next"
+  command = "npm run build --workspace=@din/web"
+  publish = "apps/web/.next"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
   NEXT_TELEMETRY_DISABLED = "1"
