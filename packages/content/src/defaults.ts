@@ -17,7 +17,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { label: "Instagram", href: "https://www.instagram.com/dinsummitng" },
       { label: "X", href: "https://x.com/dinsummitng" },
     ],
-    address: "[Secretariat address], Abuja",
+    address: "Abuja, Nigeria",
     conveningLine:
       "Convened by the Office of the Vice President, Federal Republic of Nigeria, with the National Council on Climate Change. Lead technical partner: UNIDO.",
     footerBlurb:
@@ -35,11 +35,10 @@ export const DEFAULT_CONTENT: SiteContent = {
     outcomesEyebrow: "What the platform has delivered",
     outcomesHeading: "From policy statement to commitments on the record.",
     convenerPerson: "kashim-shettima",
-    convenerQuote:
-      "[Approved quote from the Vice President's DIN keynote, on climate action as an economic necessity for Nigeria's infrastructure.]",
+    convenerQuote: "",
     convenerLink: { label: "Read the keynote address", href: "/resources" },
-    secondPerson: "placeholder-name",
-    secondQuote: "[Approved quote, one sentence.]",
+    secondPerson: "",
+    secondQuote: "",
     speedsEyebrow: "Why the summit exists",
     speedsHeading: "Two speeds. One infrastructure system.",
     speedsBody:
@@ -70,14 +69,14 @@ export const DEFAULT_CONTENT: SiteContent = {
     highlightsFrom: "",
     highlightsUntil: "",
     highlights: [],
-    videoShow: false,
+    videoShow: true,
     videoFrom: "",
     videoUntil: "",
     videoEyebrow: "Watch",
-    videoHeading: "",
-    videoBody: "",
-    videoUrl: "",
-    videoPoster: { src: "", alt: "" },
+    videoHeading: "Highlights from DIN Summit 2.0",
+    videoBody: "The film from UN House, Abuja: the dialogue, the partners and the commitments made on de-risking green infrastructure investment.",
+    videoUrl: "https://drive.google.com/file/d/1hyFhWOSsiqz2RF_UKd5Xps71Z8BEXUTN/view",
+    videoPoster: { src: "/images/din-video-poster.jpg", alt: "A delegate in the plenary hall at DIN Summit 2.0, UN House" },
     galleryShow: true,
     galleryAlbum: "",
     galleryCount: "5",
@@ -555,7 +554,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       headline: "Smaller, sharper, built to convert policy into bankable projects.",
       summary:
         "Where the inaugural edition built awareness at national scale, Summit 2.0 was deliberately curated: private, closed-door and counterparty-driven, structured to move projects from policy statement to bankable status.",
-      summaryNote: "[Edition summary written by the DIN team in the admin.]",
+      summaryNote: "",
       focus: "A counterparty-driven dialogue to move projects from policy statement to bankable status.",
       image: { src: "/img/photos/p5.jpg", alt: "Delegates at the DIN Summit 2.0 backdrop, UN House" },
       requestsOpen: false,
@@ -611,7 +610,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         "Built national momentum across 24 states and produced a green investment pipeline, a policy communiqué and a US$60M private-sector commitment.",
       summaryNote: "",
       focus: "",
-      image: { src: "", alt: "" },
+      image: { src: "/img/photos/summit-1-report.jpg", alt: "Cover of the DIN Summit 2025 Report: two engineers looking over a city under construction" },
       requestsOpen: false,
       requestsClose: "",
       ...SUMMIT_REGISTRATION_DEFAULTS,
@@ -742,7 +741,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       slug: "summit-2-highlights",
       summit: "din-summit-2",
       title: "DIN Summit 2.0 at UN House",
-      credit: "[credit]",
+      credit: "",
       photos: [
         { src: "/img/photos/p27.jpg", alt: "Speaker at the UN lectern", caption: "", tag: "Opening" },
         { src: "/img/photos/p3.jpg", alt: "Delegate in the plenary hall", caption: "", tag: "Plenary" },
@@ -786,7 +785,6 @@ export const DEFAULT_CONTENT: SiteContent = {
   ],
   people: [
     { slug: "kashim-shettima", name: "H.E. Sen. Kashim Shettima, GCON", title: "Vice President, Federal Republic of Nigeria · Convener, DIN Summit", organisation: "Office of the Vice President", photo: "" },
-    { slug: "placeholder-name", name: "Placeholder Name", title: "[Title to be confirmed]", organisation: "", photo: "" },
   ],
   readiness: {
     version: 1,
@@ -836,18 +834,17 @@ export const DEFAULT_CONTENT: SiteContent = {
     partnerNote: "Partnering or exhibiting? Write to the secretariat directly.",
   },
   privacy: {
-    updated: "[date]",
-    draftNote:
-      "Draft written for the design. It needs review by DIN's legal or data protection adviser before launch.",
+    updated: "24 December 2026",
+    draftNote: "",
     sections: [
       { a: "Who we are", b: "The DIN Summit secretariat runs this website and the summit programme on behalf of the Office of the Vice President and the National Council on Climate Change." },
-      { a: "What we collect", b: "When you request to participate or send a message: your name, job title, organisation, organisation type, email, phone, the sectors you work in and what you tell us in free text. If you share a project readiness result, the project details and your answers. We also collect basic, anonymous website statistics if you accept analytics cookies." },
+      { a: "What we collect", b: "When you request to participate or send a message: your name, job title, organisation, organisation type, email, phone, the sectors you work in and what you tell us in free text. If you register for an edition that needs it, the name on your ID, the type of ID and its number, for venue security. When you attend, the time you were checked in. If you share a project readiness result, the project details and your answers. We also collect basic, anonymous website statistics if you accept analytics cookies." },
       { a: "Why we collect it", b: "To assess participation requests, send invitations and event information, reply to your messages and plan future editions. We do not sell your data or use it for advertising." },
       { a: "Our legal basis", b: "Your consent, which you give on the form and can withdraw at any time, and our legitimate interest in running a curated policy dialogue." },
-      { a: "Who sees it", b: "The DIN secretariat team and, where needed to run an edition, the convening partners. Our email and hosting providers process data on our behalf under written agreements." },
-      { a: "How long we keep it", b: "[Retention period, to be confirmed. We propose 24 months after the edition you applied for], after which it is deleted." },
+      { a: "Who sees it", b: "The DIN secretariat team and, where needed to run an edition, the convening partners. ID details are shared only with venue security. Our email and hosting providers process data on our behalf under written agreements." },
+      { a: "How long we keep it", b: "Participation requests, registration and security details, and check-in records are deleted automatically 12 months after the edition you applied for. Messages and shared readiness results are deleted 12 months after we receive them. You can ask us to delete them sooner." },
       { a: "Your rights", b: "Under the Nigeria Data Protection Act 2023 you can ask to see, correct or delete your data, object to how we use it, or withdraw consent. You can also complain to the Nigeria Data Protection Commission." },
-      { a: "Contact", b: "Write to [data protection contact email] about anything in this notice." },
+      { a: "Contact", b: "Write to exhibitions@dinsummit.org about anything in this notice." },
     ],
   },
   contact: {

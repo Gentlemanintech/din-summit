@@ -56,7 +56,8 @@ test("readiness scoring and bands", () => {
 test("validation blocks missing photo descriptions and warns on brackets", () => {
   const problems = validateDoc(EDITORS.albums, { title: "A", photos: [{ src: "/x.jpg", alt: "" }] });
   assert.ok(problems.some((p) => p.includes("no description")));
-  assert.equal(placeholderWarnings(DEFAULT_CONTENT.home).length, 2);
+  assert.equal(placeholderWarnings(DEFAULT_CONTENT.home).length, 0, "the approved defaults carry no [placeholders]");
+  assert.equal(placeholderWarnings({ ...DEFAULT_CONTENT.home, convenerQuote: "[Approved quote]" }).length, 1);
   assert.deepEqual(validateDoc(EDITORS.home, DEFAULT_CONTENT.home as unknown as Record<string, unknown>), []);
 });
 
@@ -89,6 +90,7 @@ test("homepage options: dates, counts, video links and limits", async () => {
   assert.equal(videoEmbed("https://youtu.be/dQw4w9WgXcQ")?.src.startsWith("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"), true);
   assert.equal(videoEmbed("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=3")?.provider, "youtube");
   assert.equal(videoEmbed("https://vimeo.com/76979871")?.provider, "vimeo");
+  assert.equal(videoEmbed("https://drive.google.com/file/d/1hyFhWOSsiqz2RF_UKd5Xps71Z8BEXUTN/view?usp=sharing")?.src, "https://drive.google.com/file/d/1hyFhWOSsiqz2RF_UKd5Xps71Z8BEXUTN/preview");
   assert.equal(videoEmbed("https://example.com/video.mp4"), null);
   const home = DEFAULT_CONTENT.home as unknown as Record<string, unknown>;
   assert.deepEqual(validateDoc(EDITORS.home, home).filter((p) => !p.includes("[")), []);

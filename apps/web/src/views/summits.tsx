@@ -24,7 +24,7 @@ export function SummitsView({ c, cycle }: { c: SiteContent; cycle: Cycle }) {
                 {s.image.src ? (
                   <img src={s.image.src} alt={s.image.alt} style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: 260 }} />
                 ) : (
-                  <div className="placeholder" style={{ minHeight: 260 }}>{s.title} photo</div>
+                  <div className="edition-panel" aria-hidden="true" style={{ minHeight: 260 }}><img src="/img/logos/din-emblem.png" alt="" /><span>{s.title}</span></div>
                 )}
                 <div style={{ padding: 32 }}>
                   <p className="eyebrow" style={upcoming ? { color: "var(--gold)" } : undefined}>

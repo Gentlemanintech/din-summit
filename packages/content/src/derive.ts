@@ -232,7 +232,9 @@ export function clampCount(value: string | undefined, min: number, max: number, 
 }
 
 /** A YouTube or Vimeo address as a privacy-friendly embed, or null if it isn't one. */
-export function videoEmbed(url: string): { provider: "youtube" | "vimeo"; src: string } | null {
+export type VideoProvider = "youtube" | "vimeo" | "drive";
+
+export function videoEmbed(url: string): { provider: VideoProvider; src: string } | null {
   let u: URL;
   try {
     u = new URL(url.trim());
@@ -247,6 +249,11 @@ export function videoEmbed(url: string): { provider: "youtube" | "vimeo"; src: s
   if (host === "vimeo.com" || host === "player.vimeo.com") {
     const v = u.pathname.match(/(\d{6,12})/)?.[1];
     if (v) return { provider: "vimeo", src: `https://player.vimeo.com/video/${v}?autoplay=1&dnt=1` };
+  }
+  // A Google Drive file shared with "anyone with the link".
+  if (host === "drive.google.com") {
+    const d = u.pathname.match(/^\/file\/d\/([\w-]{10,80})/)?.[1] ?? u.searchParams.get("id") ?? "";
+    if (/^[\w-]{10,80}$/.test(d)) return { provider: "drive", src: `https://drive.google.com/file/d/${d}/preview` };
   }
   return null;
 }

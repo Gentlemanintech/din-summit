@@ -81,7 +81,6 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
                 </Link>
               </div>
             </div>
-            {!next.image.src && <p className="hero-credit">Photo from the last edition</p>}
           </div>
         </section>
       ) : (
@@ -104,7 +103,6 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
                 </Link>
               </div>
             </div>
-            <p className="hero-credit">{h.heroImage.alt}</p>
           </div>
         </section>
       )}
@@ -120,7 +118,6 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
                   </div>
                 )}
               </div>
-              {x.image.alt && <p className="hero-credit">{x.image.alt}</p>}
             </div>
           </section>
         ))}
@@ -187,13 +184,10 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
         </section>
       )}
 
+      {h.convenerQuote.trim() && (
       <section className="section bg-pale">
-        <div className="wrap convener">
-          {convener?.photo ? (
-            <img className="portrait" src={convener.photo} alt={`Official portrait of ${convener.name}`} />
-          ) : (
-            <div className="portrait placeholder">Official portrait of H.E. the Vice President (to be supplied by the OVP)</div>
-          )}
+        <div className={`wrap convener${convener?.photo ? "" : " no-portrait"}`}>
+          {convener?.photo && <img className="portrait" src={convener.photo} alt={`Official portrait of ${convener.name}`} />}
           <div>
             <p className="eyebrow">From the Convener</p>
             <p className="quote">“{h.convenerQuote}”</p>
@@ -210,7 +204,7 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
             )}
             {second && h.secondQuote && (
               <div className="second-voice">
-                {second.photo ? <img className="avatar" src={second.photo} alt="" /> : <div className="avatar placeholder">Photo</div>}
+                {second.photo ? <img className="avatar" src={second.photo} alt="" /> : <div className="avatar initials" aria-hidden="true">{second.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</div>}
                 <div>
                   <p style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: "var(--teal-deep)" }}>“{h.secondQuote}”</p>
                   <p className="small" style={{ margin: 0 }}>
@@ -222,6 +216,7 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
           </div>
         </div>
       </section>
+      )}
 
       {video && (
         <section className="section" aria-labelledby="video-h">
@@ -351,7 +346,7 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
               .slice(0, next ? 2 : 2)
               .map((s) => (
                 <Link key={s.slug} href={PATHS.summit(s.slug)} className="card summit-card">
-                  {s.image.src ? <img className="photo" src={s.image.src} alt={s.image.alt} /> : <div className="photo placeholder">{s.title} photo</div>}
+                  {s.image.src ? <img className="photo" src={s.image.src} alt={s.image.alt} /> : <div className="photo edition-panel" aria-hidden="true"><img src="/img/logos/din-emblem.png" alt="" /><span>{s.title}</span></div>}
                   <div className="body">
                     <p className="kicker">
                       {s.date.slice(0, 4)} · {s.venue}
@@ -447,7 +442,14 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
               p && typeof p !== "string" ? (
                 <div key={label as string}>
                   <p className="logo-label">{label as string}</p>
-                  <img src={p.logo} alt={p.name} style={{ height: 52, width: "auto" }} />
+                  {p.role === "convening" ? (
+                    <div className="logo-named">
+                      <img src={p.logo} alt="" style={{ height: 52, width: "auto" }} />
+                      <span>{p.name}<small>Federal Republic of Nigeria</small></span>
+                    </div>
+                  ) : (
+                    <img src={p.logo} alt={p.name} style={{ height: 52, width: "auto" }} />
+                  )}
                 </div>
               ) : null,
             )}

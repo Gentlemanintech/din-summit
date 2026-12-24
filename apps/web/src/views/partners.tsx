@@ -10,6 +10,7 @@ function Logos({ list }: { list: Partner[] }) {
       {list.map((p) => (
         <div key={p.slug} className="card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 12, minHeight: 150, justifyContent: "center" }}>
           {p.logo ? <img src={p.logo} alt={p.name} style={{ height: 52, width: "auto", maxWidth: "100%", objectFit: "contain", alignSelf: "flex-start" }} /> : <strong style={{ fontSize: 17, color: "var(--teal-deep)" }}>{p.name}</strong>}
+          {p.logo && p.about && <strong style={{ fontSize: 16, color: "var(--teal-deep)" }}>{p.name}</strong>}
           {p.about && <p className="small" style={{ margin: 0, color: "var(--body)" }}>{p.about}</p>}
         </div>
       ))}

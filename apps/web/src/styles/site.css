@@ -2336,3 +2336,59 @@ textarea {
 .section-head .h2 + .lead {
   margin: 14px 0 0;
 }
+
+/* ---------- Review fixes (24 Dec 2026) ---------- */
+.convener.no-portrait {
+  grid-template-columns: minmax(0, 860px);
+}
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal-deep);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.second-voice .avatar.initials {
+  font-size: 20px;
+}
+.avatar-square {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  font-size: 40px;
+}
+.edition-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--teal-deep);
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+}
+.edition-panel img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+}
+.logo-named {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-named span {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--teal-deep);
+}
+.logo-named small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--body);
+}

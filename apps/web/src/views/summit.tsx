@@ -99,7 +99,7 @@ export function SummitView({ c, slug, cycle }: { c: SiteContent; slug: string; c
             <div className="grid-4" style={{ marginTop: 24 }}>
               {speakers.map((p) => (
                 <div key={p!.slug}>
-                  {p!.photo ? <img src={p!.photo} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 10 }} /> : <div className="placeholder" style={{ aspectRatio: "1", borderRadius: 10 }}>Speaker photo</div>}
+                  {p!.photo ? <img src={p!.photo} alt="" style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 10 }} /> : <div className="avatar-square initials" aria-hidden="true">{p!.name.split(" ").filter((w) => /^[A-Z]/.test(w) && !w.endsWith(".")).map((w) => w[0]).slice(0, 2).join("")}</div>}
                   <p className="person-name" style={{ marginTop: 12 }}>{p!.name}</p>
                   <p className="person-title">{p!.title}</p>
                 </div>

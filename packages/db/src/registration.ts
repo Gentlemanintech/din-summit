@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { and, asc, count, eq, gt, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { formatDate, lagosToday, participantReference, renderTemplate, type EmailKind, type SiteContent, type Summit } from "@din/content";
 import { db } from "./index.ts";
-import { activity, participantRequest, type RequestStatus } from "./schema.ts";
+import { activity, contactMessage, notifySignup, participantRequest, readinessShare, type RequestStatus } from "./schema.ts";
 import { sendMail } from "./mail.ts";
 
 /**
@@ -372,6 +372,12 @@ export async function runJobs(ctx: Ctx, now = new Date()) {
   if (old.length) {
     const rows = await db.select({ id: participantRequest.id }).from(participantRequest).where(and(inArray(participantRequest.summit, old), isNull(participantRequest.erasedAt)));
     for (const r of rows) if (await erase(r.id, "System", `${RETENTION_MONTHS} months after the summit`)) done.erased++;
+  }
+
+  // Messages, shared readiness results and "notify me" sign-ups go 12 months after they arrive.
+  for (const table of [contactMessage, readinessShare, notifySignup]) {
+    const gone = await db.delete(table).where(lt(table.createdAt, cutoff)).returning({ id: table.id });
+    done.erased += gone.length;
   }
   return done;
 }

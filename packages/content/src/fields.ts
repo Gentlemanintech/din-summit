@@ -154,7 +154,7 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
           { key: "videoEyebrow", label: "Small heading", kind: "text", max: 40 },
           { key: "videoHeading", label: "Heading", kind: "text", max: 80 },
           { key: "videoBody", label: "Text", kind: "textarea", max: 240 },
-          { key: "videoUrl", label: "Video address", kind: "url", help: "A YouTube or Vimeo link. The video only loads when a visitor presses play, so nothing is sent to YouTube or Vimeo before that." },
+          { key: "videoUrl", label: "Video address", kind: "url", help: "A YouTube, Vimeo or Google Drive link. A Drive file must be shared with anyone who has the link. The video only loads when a visitor presses play." },
           { key: "videoPoster", label: "Cover photo", kind: "image", help: "Shown until someone presses play." },
           { key: "videoFrom", label: "Show from", kind: "date", help: "Empty: straight away." },
           { key: "videoUntil", label: "Show until", kind: "date", help: "Empty: until you switch it off." },
@@ -607,7 +607,7 @@ function homeProblems(d: Record<string, unknown>): string[] {
   }
   if (d.highlightsShow === true && !(Array.isArray(d.highlights) && d.highlights.length)) out.push("Highlights strip: it is switched on but has no highlights. Add one, or switch it off.");
   if (d.videoShow === true) {
-    if (!videoEmbed(str("videoUrl"))) out.push("Video: it is switched on, so it needs a YouTube or Vimeo address.");
+    if (!videoEmbed(str("videoUrl"))) out.push("Video: it is switched on, so it needs a YouTube, Vimeo or Google Drive address.");
     if (!str("videoHeading")) out.push("Video: it is switched on, so it needs a heading.");
   }
   const range = (k: string, label: string, min: number, max: number) => {
