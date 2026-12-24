@@ -179,7 +179,6 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
                 </div>
               ))}
             </div>
-            <p className="source">Source: DIN Summit 2025 Report.</p>
           </div>
         </section>
       )}

@@ -29,7 +29,6 @@ export function SectorView({ c, slug }: { c: SiteContent; slug: string }) {
               <div className="stat" key={x.n}><span className="n">{x.n}</span><span className="t">{x.t}</span></div>
             ))}
           </div>
-          <p className="small" style={{ marginTop: 24, color: "var(--on-dark-muted)" }}>Source: DIN Summit 2025 Report, pre-summit sector workshops and summit panels.</p>
         </div>
       </section>
       <section className="section">

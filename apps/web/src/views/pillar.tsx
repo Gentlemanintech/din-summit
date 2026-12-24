@@ -80,7 +80,6 @@ export function PillarView({ c, slug }: { c: SiteContent; slug: string }) {
                 </div>
               ))}
             </div>
-            <p className="small" style={{ marginTop: 24, color: "var(--on-dark-muted)" }}>Sources: DIN Summit 2025 report; DIN Summit strategic objectives, August 2026.</p>
           </div>
         </section>
       )}
