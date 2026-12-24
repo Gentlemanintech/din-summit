@@ -81,11 +81,11 @@ export default async function KindPage({ params }: { params: Promise<{ kind: str
 
 const HELP: Record<CollectionKey, string> = {
   pillars: "The four pillars. Each has its own page and appears on the homepage and in the menu.",
-  sectors: "The sectors the platform works in. Resources and requests are tagged with these.",
+  sectors: "The sectors the platform works in. Each has its own page, a card on the homepage and a place in the Sectors menu. Resources and requests are tagged with these.",
   summits: "Every edition. Add the next one here and the homepage, menu and request form follow its dates.",
   resources: "Reports, communiqués and briefs. Tag each with sectors and the summit it came from.",
-  albums: "The curated photo selections for the gallery, one per edition.",
-  partners: "Every organisation, with its role. The About page, homepage and Partners page read from here.",
+  albums: "The curated photo selections for the gallery, one per edition. The gallery is linked from the footer and the homepage.",
+  partners: "Every organisation, with its role. The About page, homepage and Partners page read from here; the Partners page is linked from the footer.",
   people: "Names, titles and photos. A title changed here changes everywhere it appears.",
 };
 

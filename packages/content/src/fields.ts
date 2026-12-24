@@ -140,11 +140,11 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
       {
         title: "From the Convener",
         fields: [
-          { key: "convenerPerson", label: "Person", kind: "ref", to: "people", help: "Name, title and photo come from People. Change a title there and it changes everywhere." },
-          { key: "convenerQuote", label: "Quote", kind: "textarea", max: 320, help: "Use the approved wording only." },
+          { key: "convenerPerson", label: "Person", kind: "ref", to: "people", help: "Name, title and portrait come from People. Upload the official portrait on that person in People; until then the homepage shows a grey box saying it is to be supplied." },
+          { key: "convenerQuote", label: "Quote", kind: "textarea", max: 320, help: "Use the approved wording only, without the square brackets. The text in brackets is a placeholder and shows on the website until it is replaced." },
           { key: "convenerLink", label: "Link under the quote", kind: "link" },
-          { key: "secondPerson", label: "Second voice", kind: "ref", to: "people" },
-          { key: "secondQuote", label: "Second voice: quote", kind: "textarea", max: 200 },
+          { key: "secondPerson", label: "Second voice", kind: "ref", to: "people", help: "Pick the person in People, and add their name, title and photo there. “Placeholder Name” is a stand-in to replace." },
+          { key: "secondQuote", label: "Second voice: quote", kind: "textarea", max: 200, help: "One approved sentence. Leave it empty to hide the second voice." },
         ],
       },
       {
@@ -275,9 +275,9 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
     titleField: "name",
     groups: [
       { title: "Sector", fields: [
-        { key: "name", label: "Name", kind: "text", required: true },
+        { key: "name", label: "Name", kind: "text", required: true, help: "Shown in the Sectors menu, on the homepage card and at the top of the sector page." },
         { key: "teaser", label: "Homepage card text", kind: "textarea", max: 160 },
-        { key: "headline", label: "Headline", kind: "text" },
+        { key: "headline", label: "Headline", kind: "text", help: "The big line on the sector page. It also appears under the name in the Sectors menu, so keep it short." },
         { key: "intro", label: "Introduction", kind: "textarea" },
         { key: "stats", label: "The picture today", kind: "list", item: "figure", of: [
           { key: "n", label: "Figure", kind: "text" },
@@ -312,7 +312,7 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
         { key: "venueLong", label: "Venue (full)", kind: "text" },
         { key: "format", label: "Format", kind: "text" },
         { key: "participants", label: "Participants", kind: "text" },
-        { key: "image", label: "Main photo", kind: "image" },
+        { key: "image", label: "Main photo", kind: "image", help: "Used on the homepage, the Summits page and the top of this summit's page. Give every edition a photo so the cards match." },
       ] },
       { title: "Requests to participate", fields: [
         { key: "requestsOpen", label: "Requests are open", kind: "bool", help: "Turns on the request form, the gold bar at the top of every page and the “Request to participate” buttons." },
@@ -407,7 +407,7 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
       { title: "Album", fields: [
         { key: "title", label: "Album name", kind: "text", required: true },
         { key: "summit", label: "Edition", kind: "ref", to: "summits" },
-        { key: "credit", label: "Photo credit", kind: "text" },
+        { key: "credit", label: "Photo credit (optional)", kind: "text", help: "Shown on the gallery under the album. Leave it empty to show none." },
         { key: "photos", label: "Photos", kind: "list", item: "photo", help: "Every photo needs a short description before the album can go live.", of: [
           { key: "src", label: "Photo", kind: "image" },
           { key: "alt", label: "Description (for screen readers)", kind: "text" },
@@ -425,7 +425,7 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
     titleField: "name",
     groups: [
       { title: "Partner", fields: [
-        { key: "name", label: "Name", kind: "text", required: true },
+        { key: "name", label: "Name", kind: "text", required: true, help: "Shown with the logo on the Partners page. For the convening authority it is also written beside the seal on the homepage." },
         { key: "role", label: "Role", kind: "select", options: [
           { value: "convening", label: "Convening authority" }, { value: "co-convener", label: "Co-convener" },
           { value: "lead-technical", label: "Lead technical partner" }, { value: "engagement-technical", label: "Engagement technical partner" },
@@ -463,7 +463,7 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
       { title: "Contact details", fields: [
         { key: "email", label: "Email", kind: "text", required: true },
         { key: "phone", label: "Phone", kind: "text" },
-        { key: "address", label: "Secretariat address", kind: "text" },
+        { key: "address", label: "Secretariat address", kind: "text", help: "Shown in the footer and on Contact. It reads “Abuja, Nigeria” until the full address is confirmed." },
         { key: "socialHandle", label: "Social handle", kind: "text" },
         { key: "socialNote", label: "Social platforms", kind: "text" },
         { key: "socialLinks", label: "Social links", kind: "list", item: "link", of: [
@@ -546,8 +546,8 @@ export const EDITORS: Record<SingletonKey | CollectionKey, EditorDef> = {
     sensitive: true,
     groups: [
       { title: "Privacy notice", fields: [
-        { key: "updated", label: "Last updated", kind: "text" },
-        { key: "draftNote", label: "Draft note (remove once legal review is done)", kind: "textarea" },
+        { key: "updated", label: "Last updated", kind: "text", help: "Change this date whenever the notice changes." },
+        { key: "draftNote", label: "Draft note (optional)", kind: "textarea", help: "Shown at the top of the notice as a warning. Leave it empty once the notice is approved." },
         { key: "sections", label: "Sections", kind: "list", item: "section", of: [
           { key: "a", label: "Heading", kind: "text" }, { key: "b", label: "Text", kind: "textarea" },
         ] },
