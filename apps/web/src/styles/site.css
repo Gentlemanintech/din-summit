@@ -2338,9 +2338,6 @@ textarea {
 }
 
 /* ---------- Review fixes (24 Dec 2026) ---------- */
-.convener.no-portrait {
-  grid-template-columns: minmax(0, 860px);
-}
 .initials {
   display: flex;
   align-items: center;

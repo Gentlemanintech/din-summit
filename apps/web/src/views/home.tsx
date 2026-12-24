@@ -184,10 +184,13 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
         </section>
       )}
 
-      {h.convenerQuote.trim() && (
       <section className="section bg-pale">
-        <div className={`wrap convener${convener?.photo ? "" : " no-portrait"}`}>
-          {convener?.photo && <img className="portrait" src={convener.photo} alt={`Official portrait of ${convener.name}`} />}
+        <div className="wrap convener">
+          {convener?.photo ? (
+            <img className="portrait" src={convener.photo} alt={`Official portrait of ${convener.name}`} />
+          ) : (
+            <div className="portrait placeholder">Official portrait of H.E. the Vice President (to be supplied by the OVP)</div>
+          )}
           <div>
             <p className="eyebrow">From the Convener</p>
             <p className="quote">“{h.convenerQuote}”</p>
@@ -204,7 +207,7 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
             )}
             {second && h.secondQuote && (
               <div className="second-voice">
-                {second.photo ? <img className="avatar" src={second.photo} alt="" /> : <div className="avatar initials" aria-hidden="true">{second.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</div>}
+                {second.photo ? <img className="avatar" src={second.photo} alt="" /> : <div className="avatar placeholder">Photo</div>}
                 <div>
                   <p style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700, color: "var(--teal-deep)" }}>“{h.secondQuote}”</p>
                   <p className="small" style={{ margin: 0 }}>
@@ -216,7 +219,6 @@ export function HomeView({ c, cycle, today }: { c: SiteContent; cycle: Cycle; to
           </div>
         </div>
       </section>
-      )}
 
       {video && (
         <section className="section" aria-labelledby="video-h">

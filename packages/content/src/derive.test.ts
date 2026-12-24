@@ -56,8 +56,8 @@ test("readiness scoring and bands", () => {
 test("validation blocks missing photo descriptions and warns on brackets", () => {
   const problems = validateDoc(EDITORS.albums, { title: "A", photos: [{ src: "/x.jpg", alt: "" }] });
   assert.ok(problems.some((p) => p.includes("no description")));
-  assert.equal(placeholderWarnings(DEFAULT_CONTENT.home).length, 0, "the approved defaults carry no [placeholders]");
-  assert.equal(placeholderWarnings({ ...DEFAULT_CONTENT.home, convenerQuote: "[Approved quote]" }).length, 1);
+  // The Convener quotes stay as [placeholders] until the DIN team enters the approved wording in the console.
+  assert.equal(placeholderWarnings(DEFAULT_CONTENT.home).length, 2);
   assert.deepEqual(validateDoc(EDITORS.home, DEFAULT_CONTENT.home as unknown as Record<string, unknown>), []);
 });
 

@@ -35,10 +35,11 @@ export const DEFAULT_CONTENT: SiteContent = {
     outcomesEyebrow: "What the platform has delivered",
     outcomesHeading: "From policy statement to commitments on the record.",
     convenerPerson: "kashim-shettima",
-    convenerQuote: "",
+    convenerQuote:
+      "[Approved quote from the Vice President's DIN keynote, on climate action as an economic necessity for Nigeria's infrastructure.]",
     convenerLink: { label: "Read the keynote address", href: "/resources" },
-    secondPerson: "",
-    secondQuote: "",
+    secondPerson: "placeholder-name",
+    secondQuote: "[Approved quote, one sentence.]",
     speedsEyebrow: "Why the summit exists",
     speedsHeading: "Two speeds. One infrastructure system.",
     speedsBody:
@@ -785,6 +786,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   ],
   people: [
     { slug: "kashim-shettima", name: "H.E. Sen. Kashim Shettima, GCON", title: "Vice President, Federal Republic of Nigeria · Convener, DIN Summit", organisation: "Office of the Vice President", photo: "" },
+    { slug: "placeholder-name", name: "Placeholder Name", title: "[Title to be confirmed]", organisation: "", photo: "" },
   ],
   readiness: {
     version: 1,
